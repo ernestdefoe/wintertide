@@ -49,6 +49,7 @@ class Welcome
                 ->values()
                 ->all();
 
+            // Both totals in one aggregate query; the builder has no sum-and-count of its own.
             $totals = $visible()->toBase()->selectRaw('count(*) as discussions, coalesce(sum(comment_count), 0) as posts')->first();
 
             return [

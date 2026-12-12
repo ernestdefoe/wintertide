@@ -98,7 +98,7 @@ class Config
     {
         $parts = [];
         foreach (self::PARTS as $part) {
-            $parts[$part] = (bool) $this->settings->get("ernestdefoe-wintertide.show_$part", true);
+            $parts[$part] = (bool) $this->settings->get("ernestdefoe-wintertide.show_$part");
         }
 
         return $parts;
@@ -126,16 +126,16 @@ class Config
             : 'dev';
     }
 
-    private function string(string $key, string $default = ''): string
+    private function string(string $key): string
     {
-        $value = $this->settings->get($key, $default);
+        $value = $this->settings->get($key);
 
-        return is_scalar($value) ? (string) $value : $default;
+        return is_scalar($value) ? (string) $value : '';
     }
 
     private function monthDay(string $key, string $default): string
     {
-        $value = $this->string($key, $default);
+        $value = $this->string($key);
 
         return preg_match('/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/', $value) === 1 ? $value : $default;
     }

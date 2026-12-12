@@ -40,7 +40,6 @@ export default [
         label: t('ernestdefoe-wintertide.admin.look.heading'),
         help: t('ernestdefoe-wintertide.admin.look.help'),
         options: Object.fromEntries(looks.map((look) => [look, t(LOOK_NAMES[look])])),
-        default: 'post',
       }),
       80
     )

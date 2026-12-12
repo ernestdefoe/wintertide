@@ -55,7 +55,7 @@ class InjectWintertide
 
         if ($actor->isGuest() && $parts['switcher'] && $preview === null) {
             $document->head[] = '<script>try{var w='.json_encode($looks, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG).',l=localStorage.getItem("wintertide.look");'
-                .'if(w[l]){document.documentElement.setAttribute("data-wintertide",l);document.getElementById("wintertide-look").href=w[l]}}catch(e){}</script>';
+                .'if(w[l]){document.documentElement.setAttribute("data-wintertide",l);document.getElementById("wintertide-look").href=w[l]}}catch(e){l=null}</script>';
         }
 
         $document->js[] = $urls['js'];

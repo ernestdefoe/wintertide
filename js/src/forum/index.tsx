@@ -8,6 +8,8 @@ import MemberBand from './components/MemberBand';
 import AdventCard from './components/AdventCard';
 import LookSwitcher from './components/LookSwitcher';
 
+export { default as extend } from './extend';
+
 /*
  * The server adds this script only during the season, with the look's stylesheet and the data in
  * app.data.wintertide. Without that data (a cached page from before the season ended) it does nothing.
