@@ -6,6 +6,8 @@ ernestdefoe-wintertide:
       help: The theme shows from the first day to the last, in the forum's time zone, and the forum looks as usual the rest of the year. The window may run over New Year.
       timezone: Time zone
       timezone_help: Leave empty to use Festoon's time zone, or the server's.
+      invalid_day: Use a month and day like 11-24.
+      invalid_timezone: That isn't a time zone PHP knows, like Europe/Berlin.
     looks:
       post: Night Post
       globe: Snowglobe
@@ -14,6 +16,7 @@ ernestdefoe-wintertide:
       heading: Default look
       help: What visitors see until they choose a look of their own with the switcher in the header.
       preview: Preview
+      invalid: Choose one of the three looks.
     parts:
       hero: Welcome for guests, with the countdown and the newest discussions
       band: Band for members, with their unread discussions and alerts

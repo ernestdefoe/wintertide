@@ -16,7 +16,10 @@ class ConfigTest extends TestCase
 {
     private function config(array $settings = []): Config
     {
-        return new Config(new OverrideSettingsRepository(new UninstalledSettingsRepository(), $settings));
+        // The defaults extend.php registers, then the test's own values.
+        $defaults = ['ernestdefoe-wintertide.starts' => '11-24', 'ernestdefoe-wintertide.ends' => '01-06', 'ernestdefoe-wintertide.look' => 'post'];
+
+        return new Config(new OverrideSettingsRepository(new UninstalledSettingsRepository(), $settings + $defaults));
     }
 
     /** @return iterable<string, array{string, string, string, bool}> */
@@ -40,11 +43,11 @@ class ConfigTest extends TestCase
     }
 
     #[Test]
-    public function a_bad_date_falls_back_to_the_default(): void
+    public function a_date_that_slipped_past_validation_turns_the_season_off(): void
     {
         $config = $this->config(['ernestdefoe-wintertide.starts' => '13-40', 'ernestdefoe-wintertide.ends' => 'soon']);
 
-        $this->assertSame(['11-24', '01-06'], $config->window());
+        $this->assertFalse($config->inSeason(new DateTimeImmutable('2026-12-12')));
     }
 
     #[Test]

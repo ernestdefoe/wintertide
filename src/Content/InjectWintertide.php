@@ -10,6 +10,7 @@ use ErnestDefoe\Wintertide\Config;
 use Flarum\Frontend\Document;
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\Translator;
+use Illuminate\Contracts\Cache\Repository as Cache;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 /**
@@ -31,7 +32,8 @@ class InjectWintertide
         private readonly Config $config,
         private readonly Publisher $publisher,
         private readonly Welcome $welcome,
-        private readonly Translator $translator
+        private readonly Translator $translator,
+        private readonly Cache $cache
     ) {
     }
 
@@ -88,13 +90,19 @@ class InjectWintertide
     private function strings(): array
     {
         // The request's locale, which core has already set from the member or the browser.
-        $catalogue = $this->translator->getCatalogue();
-        $messages = [];
+        $locale = $this->translator->getLocale();
+        $key = 'ernestdefoe-wintertide.strings.'.$locale.'.'.md5(Config::version());
 
-        do {
-            $messages += $catalogue->all('messages');
-        } while ($catalogue = $catalogue->getFallbackCatalogue());
+        /** @var array<string, string> */
+        return $this->cache->rememberForever($key, function (): array {
+            $catalogue = $this->translator->getCatalogue();
+            $messages = [];
 
-        return array_filter($messages, fn (mixed $value, string $key): bool => str_starts_with($key, 'ernestdefoe-wintertide.theme.') && is_string($value), ARRAY_FILTER_USE_BOTH);
+            do {
+                $messages += $catalogue->all('messages');
+            } while ($catalogue = $catalogue->getFallbackCatalogue());
+
+            return array_filter($messages, fn (mixed $value, string $key): bool => str_starts_with($key, 'ernestdefoe-wintertide.theme.') && is_string($value), ARRAY_FILTER_USE_BOTH);
+        });
     }
 }

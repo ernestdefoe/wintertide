@@ -9,7 +9,6 @@ use DateTimeZone;
 use ErnestDefoe\Wintertide\Config;
 use Flarum\Discussion\Discussion;
 use Flarum\User\Guest;
-use Illuminate\Contracts\Container\Container;
 
 /**
  * Fills each door the first time it may open. Two of every three doors get one of the most-read
@@ -19,7 +18,7 @@ use Illuminate\Contracts\Container\Container;
  */
 class Picker
 {
-    public function __construct(private readonly Config $config, private readonly Container $container)
+    public function __construct(private readonly Config $config, private readonly Ranking $ranking)
     {
     }
 
@@ -71,7 +70,7 @@ class Picker
             ->whereVisibleTo(new Guest())
             ->whereBetween('discussions.created_at', [$from, $to])
             ->whereNotIn('discussions.id', $taken)
-            ->orderByDesc('discussions.'.$this->ranking())
+            ->orderByDesc('discussions.'.$this->ranking->column)
             ->orderByDesc('discussions.last_posted_at')
             ->limit(24)
             ->get(['discussions.id'])
@@ -79,12 +78,5 @@ class Picker
             ->all();
 
         return array_values($ids);
-    }
-
-    private function ranking(): string
-    {
-        $column = $this->container->bound('wintertide.ranking') ? $this->container->make('wintertide.ranking') : null;
-
-        return is_string($column) ? $column : 'comment_count';
     }
 }

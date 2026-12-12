@@ -10,9 +10,8 @@ use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Contracts\Filesystem\Cloud;
 use Illuminate\Contracts\Filesystem\Factory;
-use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Filesystem\Filesystem as Files;
 use Psr\Log\LoggerInterface;
-use RuntimeException;
 use Throwable;
 
 /**
@@ -28,11 +27,17 @@ class Publisher
 
     private const ROOT = __DIR__.'/../..';
 
-    private Filesystem $assets;
+    private Cloud $assets;
 
-    public function __construct(Factory $filesystems, private readonly Cache $cache, private readonly LoggerInterface $log)
-    {
-        $this->assets = $filesystems->disk('flarum-assets');
+    public function __construct(
+        Factory $filesystems,
+        private readonly Files $files,
+        private readonly Cache $cache,
+        private readonly LoggerInterface $log
+    ) {
+        /** @var Cloud $assets Flarum's disks are all cloud adapters, which know their public URL. */
+        $assets = $filesystems->disk('flarum-assets');
+        $this->assets = $assets;
     }
 
     public function subscribe(Dispatcher $events): void
@@ -55,7 +60,7 @@ class Publisher
         $urls = [];
         foreach ($published as $name => $path) {
             if (is_string($name) && is_string($path)) {
-                $urls[$name] = $this->assets instanceof Cloud ? $this->assets->url($path) : '/assets/'.$path;
+                $urls[$name] = $this->assets->url($path);
             }
         }
 
@@ -118,12 +123,6 @@ class Publisher
 
     private function read(string $file): string
     {
-        $path = self::ROOT.'/'.$file;
-        $contents = is_readable($path) ? file_get_contents($path) : false;
-        if ($contents === false) {
-            throw new RuntimeException("Cannot read $file");
-        }
-
-        return $contents;
+        return $this->files->get(self::ROOT.'/'.$file);
     }
 }

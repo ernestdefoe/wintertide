@@ -54,7 +54,12 @@ class Welcome
                 'discussions' => $visible()->count(),
                 'posts' => (int) $visible()->sum('discussions.comment_count'),
                 'members' => User::query()->where('is_email_confirmed', true)->count(),
-                'online' => User::query()->where('last_seen_at', '>', Carbon::now()->subMinutes(5))->count(),
+                // Members who hide their online status aren't counted, as core's own list leaves them out.
+                'online' => User::query()
+                    ->where('last_seen_at', '>', Carbon::now()->subMinutes(5))
+                    ->get(['id', 'preferences'])
+                    ->filter(fn (User $user): bool => $user->getPreference('discloseOnline') !== false)
+                    ->count(),
             ];
         });
     }

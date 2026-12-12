@@ -39,23 +39,17 @@ class Config
         return date_default_timezone_get();
     }
 
-    /**
-     * The season's first and last day as "MM-DD"; a window may run over New Year.
-     *
-     * @return array{string, string}
-     */
-    public function window(): array
-    {
-        return [
-            $this->monthDay('ernestdefoe-wintertide.starts', '11-24'),
-            $this->monthDay('ernestdefoe-wintertide.ends', '01-06'),
-        ];
-    }
+    public const MONTH_DAY = '/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/';
 
+    /** The season's first and last day as "MM-DD" (checked when saved); a window may run over New Year. */
     public function inSeason(?DateTimeImmutable $day = null): bool
     {
         $today = ($day ?? $this->today())->format('m-d');
-        [$start, $end] = $this->window();
+        $start = $this->string('ernestdefoe-wintertide.starts');
+        $end = $this->string('ernestdefoe-wintertide.ends');
+        if (preg_match(self::MONTH_DAY, $start) !== 1 || preg_match(self::MONTH_DAY, $end) !== 1) {
+            return false;
+        }
 
         return $start <= $end
             ? $today >= $start && $today <= $end
@@ -84,7 +78,7 @@ class Config
 
     public function defaultLook(): string
     {
-        return $this->look($this->string('ernestdefoe-wintertide.look')) ?? 'post';
+        return $this->look($this->string('ernestdefoe-wintertide.look')) ?? self::LOOKS[0];
     }
 
     /** A known look's id, or null. */
@@ -131,12 +125,5 @@ class Config
         $value = $this->settings->get($key);
 
         return is_scalar($value) ? (string) $value : '';
-    }
-
-    private function monthDay(string $key, string $default): string
-    {
-        $value = $this->string($key);
-
-        return preg_match('/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/', $value) === 1 ? $value : $default;
     }
 }

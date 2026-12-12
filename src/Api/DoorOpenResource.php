@@ -88,17 +88,11 @@ class DoorOpenResource extends AbstractDatabaseResource
 
         $this->picker->fill($year, $open);
         $door = Door::query()->where('year', $year)->where('day', $model->day)->firstOrFail();
-        $userId = $context->getActor()->id;
 
-        $existing = DoorOpen::query()->where('user_id', $userId)->where('door_id', $door->id)->first();
-        if ($existing !== null) {
-            return $existing->setRelation('door', $door);
-        }
-
-        $model->user_id = $userId;
-        $model->door_id = $door->id;
-        $model->created_at = Carbon::now();
-
-        return $model->setRelation('door', $door);
+        // createOrFirst leans on the unique (user_id, door_id): two tabs opening a door at once both
+        // get the one row, and core's save that follows finds nothing to change.
+        return DoorOpen::query()
+            ->createOrFirst(['user_id' => $context->getActor()->id, 'door_id' => $door->id], ['created_at' => Carbon::now()])
+            ->setRelation('door', $door);
     }
 }

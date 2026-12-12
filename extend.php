@@ -17,6 +17,8 @@ use ErnestDefoe\Wintertide\Api\DoorOpenResource;
 use ErnestDefoe\Wintertide\Api\DoorResource;
 use ErnestDefoe\Wintertide\Assets\Publisher;
 use ErnestDefoe\Wintertide\Content\InjectWintertide;
+use ErnestDefoe\Wintertide\Listener\ValidateSettings;
+use Flarum\Settings\Event\Saving;
 use Flarum\Extend;
 
 return [
@@ -46,7 +48,8 @@ return [
         ->registerPreference('wintertideLook', fn (mixed $value): ?string => in_array($value, ['post', 'globe', 'paper'], true) ? $value : null),
 
     (new Extend\Event())
-        ->subscribe(Publisher::class),
+        ->subscribe(Publisher::class)
+        ->listen(Saving::class, ValidateSettings::class),
 
     // With fof/discussion-views the advent doors go to the most-viewed discussions, not the most-replied.
     (new Extend\Conditional())

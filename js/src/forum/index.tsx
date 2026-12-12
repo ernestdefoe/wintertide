@@ -50,7 +50,7 @@ app.initializers.add('ernestdefoe-wintertide', () => {
   }
 
   // On the Tags page, Snowglobe lights the windows of tags with posts since the visitor last caught up.
-  if (parts.wall) {
+  if (parts.wall && 'flarum-tags' in flarum.extensions) {
     extend('ext:flarum/tags/forum/components/TagsPage', 'tagTileView', function (vnode: any, tag: any) {
       const last: Date | null | undefined = tag.lastPostedAt?.();
       const since: Date = app.session.user?.markedAllAsReadAt?.() || new Date(Date.now() - 864e5);
