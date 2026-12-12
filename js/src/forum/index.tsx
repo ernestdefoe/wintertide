@@ -39,8 +39,9 @@ app.initializers.add('ernestdefoe-wintertide', () => {
   });
 
   if (parts.advent) {
-    extend('flarum/forum/components/IndexSidebar', 'items', function (items: ItemList<Mithril.Children>) {
-      if (onFrontPage()) items.add('wintertide-advent', <AdventCard state={state} place="side" />, -10);
+    // Beside the sidebar's nav, not inside it: themes like Bespoke move the nav into the header and hide it.
+    override('flarum/forum/components/IndexPage', 'sidebar', function (original: () => Mithril.Children) {
+      return onFrontPage() ? [original(), <AdventCard state={state} place="side" />] : original();
     });
 
     extend('flarum/forum/components/IndexPage', 'contentItems', function (items: ItemList<Mithril.Children>) {

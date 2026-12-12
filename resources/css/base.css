@@ -348,6 +348,13 @@ html:not(#x-hi) .Wintertide-advent.is-folded .Wintertide-advent-title {
   display: none;
 }
 
+/* Bespoke draws the hero as a rounded card with no side padding: give its contents room inside it. */
+html[data-bespoke-side]:not(#x-hi) .Wintertide-hero .Wintertide-hero-inner,
+html[data-bespoke-side]:not(#x-hi) .Wintertide-band .Wintertide-band-inner {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
 /* ---------- falling snow in the welcome ---------- */
 .Wintertide-snow {
   position: absolute;
@@ -397,6 +404,11 @@ html:not(#x-hi) .Wintertide-advent.is-folded .Wintertide-advent-title {
 @media (max-width: 767px) {
   html:not(#x-hi) .Wintertide-hero {
     padding: 24px 0 22px;
+  }
+  html[data-bespoke-side]:not(#x-hi) .Wintertide-hero .Wintertide-hero-inner,
+  html[data-bespoke-side]:not(#x-hi) .Wintertide-band .Wintertide-band-inner {
+    padding-left: 18px;
+    padding-right: 18px;
   }
   .Wintertide-hero-inner {
     grid-template-columns: minmax(0, 1fr);
