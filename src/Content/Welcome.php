@@ -49,13 +49,10 @@ class Welcome
                 ->values()
                 ->all();
 
-            // Both totals in one aggregate query; the builder has no sum-and-count of its own.
-            $totals = $visible()->toBase()->selectRaw('count(*) as discussions, coalesce(sum(comment_count), 0) as posts')->first();
-
             return [
                 'latest' => $latest,
-                'discussions' => is_numeric($totals?->discussions) ? (int) $totals->discussions : 0,
-                'posts' => is_numeric($totals?->posts) ? (int) $totals->posts : 0,
+                'discussions' => $visible()->count(),
+                'posts' => (int) $visible()->sum('discussions.comment_count'),
                 'members' => User::query()->where('is_email_confirmed', true)->count(),
                 'online' => User::query()->where('last_seen_at', '>', Carbon::now()->subMinutes(5))->count(),
             ];
