@@ -11,6 +11,9 @@ interface Attrs extends ComponentAttrs {
 
 /** Twenty-four doors: one opens each day of December, and every earlier one stays openable. */
 export default class AdventCard extends Component<Attrs> {
+  /** Above the list on a phone the calendar starts folded to one line, so the list stays in reach. */
+  expanded = false;
+
   oncreate(vnode: any) {
     super.oncreate(vnode);
     this.attrs.state.loadDoors();
@@ -19,20 +22,38 @@ export default class AdventCard extends Component<Attrs> {
   view() {
     const state = this.attrs.state;
     const open = state.data.open;
+    const folds = this.attrs.place === 'inline';
+    const shown = !folds || this.expanded;
+    const heading = [
+      state.t('ernestdefoe-wintertide.theme.advent.title'),
+      open > 0 && open < 25 ? <small>{state.t('ernestdefoe-wintertide.theme.advent.door', { day: open })}</small> : null,
+    ];
 
     return (
       <section
-        className={`Wintertide-advent Wintertide-advent--${this.attrs.place}`}
+        className={`Wintertide-advent Wintertide-advent--${this.attrs.place}${shown ? '' : ' is-folded'}`}
         aria-label={state.t('ernestdefoe-wintertide.theme.advent.title')}
       >
         <h2 className="Wintertide-advent-title">
-          {state.t('ernestdefoe-wintertide.theme.advent.title')}
-          {open > 0 && open < 25 ? <small>{state.t('ernestdefoe-wintertide.theme.advent.door', { day: open })}</small> : null}
+          {folds ? (
+            <button
+              type="button"
+              className="Wintertide-advent-toggle"
+              aria-expanded={shown ? 'true' : 'false'}
+              onclick={() => (this.expanded = !this.expanded)}
+            >
+              {heading}
+            </button>
+          ) : (
+            heading
+          )}
         </h2>
-        <ol className="Wintertide-doors">{Array.from({ length: 24 }, (_, i) => this.doorButton(i + 1))}</ol>
-        <div className="Wintertide-reveal" aria-live="polite">
-          {this.reveal()}
-        </div>
+        {shown ? <ol className="Wintertide-doors">{Array.from({ length: 24 }, (_, i) => this.doorButton(i + 1))}</ol> : null}
+        {shown ? (
+          <div className="Wintertide-reveal" aria-live="polite">
+            {this.reveal()}
+          </div>
+        ) : null}
       </section>
     );
   }

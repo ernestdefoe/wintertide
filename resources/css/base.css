@@ -308,6 +308,41 @@ html:not(#x-hi) .Wintertide-reveal a:hover strong {
   text-decoration: underline;
 }
 
+html:not(#x-hi) .Wintertide-advent-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.Wintertide-advent-toggle::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+.Wintertide-advent-toggle[aria-expanded='true']::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.Wintertide-advent-toggle small {
+  margin-left: auto;
+}
+html:not(#x-hi) .Wintertide-advent.is-folded .Wintertide-advent-title {
+  margin: 0;
+}
+
 /* The sidebar card beside the list; above the list on phones. */
 .Wintertide-advent--inline {
   display: none;

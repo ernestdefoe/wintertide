@@ -256,12 +256,14 @@ html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTil
   gap: 16px;
   padding-top: 14px;
   border-top: 4px solid var(--wt-red);
+  /* An outline that follows each tag's cut corners: a filter on the row draws it around the clipped tags. */
+  filter: drop-shadow(0 0 1px rgba(20, 32, 27, 0.35)) drop-shadow(0 4px 6px rgba(20, 32, 27, 0.12));
 }
 html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile {
   float: none;
   width: auto;
   margin: 0;
-  border: 1px solid var(--control-bg);
+  border: 0;
   border-radius: 0;
   background: var(--wt-card);
   color: var(--wt-card-ink);
@@ -305,6 +307,9 @@ html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTil
   }
   html[data-wintertide='paper'] .Wintertide-latest-item--1 {
     --wt-string: 12px;
+  }
+  html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile:nth-child(n) {
+    transform: none;
   }
   html[data-wintertide='paper'] .Wintertide-hero-side {
     background: none;

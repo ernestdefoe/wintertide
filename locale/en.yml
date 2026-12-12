@@ -34,6 +34,8 @@ ernestdefoe-wintertide:
       paper: Papercut
     switcher:
       label: Choose a look
+    settings:
+      heading: Christmas look
     hero:
       kicker: Season's greetings
       title: Season's greetings
@@ -72,7 +74,7 @@ ernestdefoe-wintertide:
       2: Mention someone with @ and their name, and they get an alert.
       3: Select part of a post and press Quote to reply to just that.
       4: Like a post to thank its author without writing a reply.
-      5: Choose how often we email you on your Settings page.
+      5: Choose which alerts also reach you by email on your Settings page.
       6: The search at the top finds any discussion by its words.
       7: Mark all as read on the front page gives you a clean start.
       8: You can turn the snow and hats off for yourself in your Settings.

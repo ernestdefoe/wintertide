@@ -7,6 +7,9 @@ import WintertideHero from './components/WintertideHero';
 import MemberBand from './components/MemberBand';
 import AdventCard from './components/AdventCard';
 import LookSwitcher from './components/LookSwitcher';
+import FieldSet from 'flarum/common/components/FieldSet';
+import Select from 'flarum/common/components/Select';
+import { LOOK_NAMES, type Look } from './state';
 
 export { default as extend } from './extend';
 
@@ -24,8 +27,8 @@ app.initializers.add('ernestdefoe-wintertide', () => {
 
   if (data.calm) document.documentElement.classList.add('Wintertide-calm');
 
-  // The front page only: a tag's page keeps its own hero.
-  const onFrontPage = () => !m.route.param('tags');
+  // The front page only: a tag's page keeps its own hero, and the Tags page shares the sidebar.
+  const onFrontPage = () => app.current.get('routeName') === 'index' && !m.route.param('tags');
 
   override('flarum/forum/components/IndexPage', 'hero', function (original: () => Mithril.Children) {
     if (!onFrontPage()) return original();
@@ -47,7 +50,7 @@ app.initializers.add('ernestdefoe-wintertide', () => {
 
   // On the Tags page, Snowglobe lights the windows of tags with posts since the visitor last caught up.
   if (parts.wall) {
-    extend('flarum/tags/forum/components/TagsPage', 'tagTileView', function (vnode: any, tag: any) {
+    extend('ext:flarum/tags/forum/components/TagsPage', 'tagTileView', function (vnode: any, tag: any) {
       const last: Date | null | undefined = tag.lastPostedAt?.();
       const since: Date = app.session.user?.markedAllAsReadAt?.() || new Date(Date.now() - 864e5);
       if (last && last > since && vnode?.attrs) vnode.attrs.className = `${vnode.attrs.className || ''} Wintertide-lit`;
@@ -57,6 +60,19 @@ app.initializers.add('ernestdefoe-wintertide', () => {
   if (parts.switcher && !data.preview) {
     extend('flarum/forum/components/HeaderSecondary', 'items', function (items: ItemList<Mithril.Children>) {
       items.add('wintertide-look', <LookSwitcher state={state} />, 15);
+    });
+
+    // The same choice on the member's Settings page, saved with their account.
+    extend('flarum/forum/components/SettingsPage', 'settingsItems', function (items: ItemList<Mithril.Children>) {
+      const options = Object.fromEntries((Object.keys(LOOK_NAMES) as Look[]).map((look) => [look, String(state.t(LOOK_NAMES[look]))]));
+
+      items.add(
+        'wintertide',
+        <FieldSet className="Settings-wintertide FieldSet--min" label={state.t('ernestdefoe-wintertide.theme.settings.heading')}>
+          <Select options={options} value={state.look} onchange={(look: Look) => state.setLook(look)} />
+        </FieldSet>,
+        45
+      );
     });
   }
 });
