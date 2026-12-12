@@ -1,33 +1,51 @@
 import app from 'flarum/forum/app';
-import { extend } from 'flarum/common/extend';
-import LinkButton from 'flarum/common/components/LinkButton';
+import { extend, override } from 'flarum/common/extend';
 import type ItemList from 'flarum/common/utils/ItemList';
 import type Mithril from 'mithril';
+import WintertideState, { type Payload } from './state';
+import WintertideHero from './components/WintertideHero';
+import MemberBand from './components/MemberBand';
+import AdventCard from './components/AdventCard';
+import LookSwitcher from './components/LookSwitcher';
 
-export { default as extend } from './extend';
-
+/*
+ * The server adds this script only during the season, with the look's stylesheet and the data in
+ * app.data.wintertide. Without that data (a cached page from before the season ended) it does nothing.
+ */
 app.initializers.add('ernestdefoe-wintertide', () => {
-  // The items page in the sidebar, under All Discussions.
-  extend('flarum/forum/components/IndexSidebar', 'navItems', function (items: ItemList<Mithril.Children>) {
-    items.add(
-      'ernestdefoe-wintertide-items',
-      <LinkButton href={app.route('ernestdefoe-wintertide.items')} icon="fas fa-cube">
-        {app.translator.trans('ernestdefoe-wintertide.forum.nav.items')}
-      </LinkButton>,
-      85
-    );
+  const data = app.data.wintertide as Payload | undefined;
+  if (!data) return;
+
+  app.translator.addTranslations(data.strings);
+  const state = new WintertideState(data);
+  const { parts } = data;
+
+  if (data.calm) document.documentElement.classList.add('Wintertide-calm');
+
+  // The front page only: a tag's page keeps its own hero.
+  const onFrontPage = () => !m.route.param('tags');
+
+  override('flarum/forum/components/IndexPage', 'hero', function (original: () => Mithril.Children) {
+    if (!onFrontPage()) return original();
+    if (!app.session.user && parts.hero) return <WintertideHero state={state} />;
+    if (app.session.user && parts.band) return <MemberBand state={state} />;
+
+    return original();
   });
 
-  // Each member can turn the notification off in their settings.
-  extend(
-    'flarum/forum/components/NotificationGrid',
-    'notificationTypes',
-    function (items: ItemList<{ name: string; icon: string; label: Mithril.Children }>) {
-      items.add('wintertideItemCreated', {
-        name: 'wintertideItemCreated',
-        icon: 'fas fa-cube',
-        label: app.translator.trans('ernestdefoe-wintertide.forum.notifications.item_created_preference'),
-      });
-    }
-  );
+  if (parts.advent) {
+    extend('flarum/forum/components/IndexSidebar', 'items', function (items: ItemList<Mithril.Children>) {
+      if (onFrontPage()) items.add('wintertide-advent', <AdventCard state={state} place="side" />, -10);
+    });
+
+    extend('flarum/forum/components/IndexPage', 'contentItems', function (items: ItemList<Mithril.Children>) {
+      if (onFrontPage()) items.add('wintertide-advent', <AdventCard state={state} place="inline" />, 110);
+    });
+  }
+
+  if (parts.switcher && !data.preview) {
+    extend('flarum/forum/components/HeaderSecondary', 'items', function (items: ItemList<Mithril.Children>) {
+      items.add('wintertide-look', <LookSwitcher state={state} />, 15);
+    });
+  }
 });

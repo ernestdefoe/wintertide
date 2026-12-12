@@ -3,63 +3,55 @@
 declare(strict_types=1);
 
 /*
- * Wintertide for Flarum 2.
+ * Wintertide for Flarum 2: a Christmas theme with three looks (Night Post, Snowglobe, Papercut).
  *
- * Members keep a list of items. Every read and write goes through the JSON:API resource in
- * Api\ItemResource, every permission through Access\ItemPolicy, and a new item tells the
- * administrators through a queued notification (Listener\QueueItemNotification).
+ * Nothing of it is in forum.js or forum.css. During the season the page links one look's
+ * stylesheet and the theme's script (Content\InjectWintertide, Assets\Publisher); outside it the
+ * forum is exactly as it would be without the extension. Festoon brings the snow, garland and hats.
  *
  * String literals only below, never one of our class constants read at load time: it would
  * autoload during boot and fatal every request while a deploy swaps composer's autoload map.
  */
 
-use ErnestDefoe\Wintertide\Access\ItemPolicy;
-use ErnestDefoe\Wintertide\Api\ForumFields;
-use ErnestDefoe\Wintertide\Api\ItemResource;
-use ErnestDefoe\Wintertide\Event\ItemCreated;
-use ErnestDefoe\Wintertide\Item;
-use ErnestDefoe\Wintertide\Listener\QueueItemNotification;
-use ErnestDefoe\Wintertide\Notification\ItemCreatedBlueprint;
-use Flarum\Api\Resource\ForumResource;
+use ErnestDefoe\Wintertide\Api\DoorOpenResource;
+use ErnestDefoe\Wintertide\Api\DoorResource;
+use ErnestDefoe\Wintertide\Assets\Publisher;
+use ErnestDefoe\Wintertide\Content\InjectWintertide;
 use Flarum\Extend;
 
 return [
     (new Extend\Frontend('forum'))
-        ->js(__DIR__.'/js/dist/forum.js')
-        // Lazy chunks (the items page), fetched when first opened.
-        ->jsDirectory(__DIR__.'/js/dist/forum')
-        ->css(__DIR__.'/less/forum.less')
-        ->route('/items', 'ernestdefoe-wintertide.items'),
+        ->content(InjectWintertide::class),
 
     (new Extend\Frontend('admin'))
         ->js(__DIR__.'/js/dist/admin.js'),
 
     new Extend\Locales(__DIR__.'/locale'),
 
-    new Extend\ApiResource(ItemResource::class),
-
-    (new Extend\ApiResource(ForumResource::class))
-        ->fields(ForumFields::class),
-
-    (new Extend\Policy())
-        ->modelPolicy(Item::class, ItemPolicy::class),
-
-    // A notification's subject model needs its own API resource (here ItemResource), or every
-    // notification list 500s.
-    (new Extend\Notification()) // standards-ok: the subject, Item, has ItemResource
-        ->type(ItemCreatedBlueprint::class, ['alert']),
-
-    (new Extend\Event())
-        ->listen(ItemCreated::class, QueueItemNotification::class),
+    new Extend\ApiResource(DoorResource::class),
+    new Extend\ApiResource(DoorOpenResource::class),
 
     (new Extend\Settings())
-        ->default('ernestdefoe-wintertide.title_max_length', 100),
+        ->default('ernestdefoe-wintertide.starts', '11-24')
+        ->default('ernestdefoe-wintertide.ends', '01-06')
+        ->default('ernestdefoe-wintertide.look', 'post')
+        ->default('ernestdefoe-wintertide.show_hero', true)
+        ->default('ernestdefoe-wintertide.show_band', true)
+        ->default('ernestdefoe-wintertide.show_advent', true)
+        ->default('ernestdefoe-wintertide.show_wall', true)
+        ->default('ernestdefoe-wintertide.show_switcher', true),
 
-    // Another extension (flarum/tags, say), wired in only while it is enabled. List its package in
-    // composer.json's "suggest" AND extra.flarum-extension.optional-dependencies, so Flarum boots it
-    // first. Never test for its classes instead.
-    // (new Extend\Conditional())
-    //     ->whenExtensionEnabled('<extension-id>', fn (): array => [
-    //         (new Extend\ApiResource(ItemResource::class))->fields(Api\TagFields::class),
-    //     ]),
+    // The member's chosen look; null follows the forum's default.
+    (new Extend\User())
+        ->registerPreference('wintertideLook', fn (mixed $value): ?string => in_array($value, ['post', 'globe', 'paper'], true) ? $value : null),
+
+    (new Extend\Event())
+        ->subscribe(Publisher::class),
+
+
+    // With fof/discussion-views the advent doors go to the most-viewed discussions, not the most-replied.
+    (new Extend\Conditional())
+        ->whenExtensionEnabled('fof-discussion-views', fn (): array => [
+            (new Extend\ServiceProvider())->register(ErnestDefoe\Wintertide\Advent\ViewsRanking::class),
+        ]),
 ];

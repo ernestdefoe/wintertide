@@ -1,0 +1,23 @@
+/* Night Post: a winter post office. Art comes in the look pass; these are its colours. */
+html[data-wintertide='post'] {
+  --wt-hero-bg: linear-gradient(#0d1734, #1c2d5e 70%, #22356b);
+  --wt-hero-ink: #fff;
+  --wt-hero-muted: #d6ddf0;
+  --wt-accent: #c41230;
+  --wt-accent-ink: #fff;
+  --wt-card: #fbf7ec;
+  --wt-card-ink: #1a2233;
+  --wt-card-muted: #5a6070;
+  --wt-door: #c99a2e;
+  --wt-door-ink: #2a1f05;
+  --wt-door-open: #fbf7ec;
+  --wt-glow: #f3cf72;
+}
+html[data-wintertide='post'][data-theme^='dark'] {
+  --wt-card: #161e33;
+  --wt-card-ink: #eef1f7;
+  --wt-card-muted: #a4acbe;
+  --wt-door: #c99a2e;
+  --wt-door-open: #0b1020;
+  --wt-accent: #e0324a;
+}

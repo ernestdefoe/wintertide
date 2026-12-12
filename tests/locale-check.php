@@ -41,8 +41,9 @@ foreach (['js/src', 'src'] as $dir) {
         }
     }
 }
-// Settings and permissions share the prefix but are not translation keys.
-$used = array_values(array_unique(array_filter($used, fn (string $key): bool => preg_match('/^(forum|admin|api|email|lib)\./', $key) === 1)));
+// Settings and permissions share the prefix but are not translation keys. `theme` holds the
+// phrases the forum gets only in season, through the page's data rather than forum.js.
+$used = array_values(array_unique(array_filter($used, fn (string $key): bool => preg_match('/^(forum|admin|api|email|lib|theme)\./', $key) === 1)));
 
 $missing = array_diff($used, $defined);
 $unused = array_diff($defined, $used);

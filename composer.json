@@ -1,9 +1,13 @@
 {
     "name": "ernestdefoe/wintertide",
-    "description": "Wintertide for Flarum 2.",
+    "description": "A Christmas theme for Flarum 2 with three looks: a welcome with a countdown, a member band, an advent calendar of your best threads and a festive forum list.",
     "keywords": [
         "flarum",
-        "flarum-extension"
+        "flarum-extension",
+        "christmas",
+        "theme",
+        "advent",
+        "holiday"
     ],
     "type": "flarum-extension",
     "license": "MIT",
@@ -22,13 +26,15 @@
     ],
     "require": {
         "php": "^8.3",
-        "flarum/core": "^2.0"
+        "flarum/core": "^2.0",
+        "ernestdefoe/festoon": "^1.6"
     },
     "require-dev": {
         "ernestdefoe/flarum-dev-kit": "^1.0",
         "flarum/phpstan": "^2.0",
         "flarum/testing": "^2.0",
-        "phpstan/phpstan-strict-rules": "^2.0"
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "flarum/tags": "^2.0"
     },
     "repositories": [
         {
@@ -49,13 +55,16 @@
     "extra": {
         "flarum-extension": {
             "title": "Wintertide",
-            "category": "feature",
+            "category": "theme",
             "icon": {
-                "name": "fas fa-cube",
-                "backgroundColor": "#4d698e",
-                "color": "#ffffff"
+                "name": "fas fa-holly-berry",
+                "backgroundColor": "#16244a",
+                "color": "#f3cf72"
             },
-            "optional-dependencies": []
+            "optional-dependencies": [
+                "fof/discussion-views",
+                "flarum/tags"
+            ]
         }
     },
     "config": {
@@ -82,5 +91,9 @@
         "analyse:phpstan": "Run static analysis"
     },
     "minimum-stability": "beta",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "suggest": {
+        "fof/discussion-views": "Advent doors open the most-viewed discussions instead of the most-replied.",
+        "flarum/tags": "The festive forum list on the Tags page."
+    }
 }

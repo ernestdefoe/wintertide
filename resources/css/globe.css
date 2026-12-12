@@ -1,0 +1,22 @@
+/* Snowglobe: glass, frost and lit windows. Art comes in the look pass; these are its colours. */
+html[data-wintertide='globe'] {
+  --wt-hero-bg: radial-gradient(120% 90% at 75% 20%, #2b4f7d, #10233a 60%);
+  --wt-hero-ink: #fff;
+  --wt-hero-muted: #cfe0f2;
+  --wt-accent: #f2b134;
+  --wt-accent-ink: #241800;
+  --wt-card: #fff;
+  --wt-card-ink: #10233a;
+  --wt-card-muted: #4b5d73;
+  --wt-door: #d62839;
+  --wt-door-ink: #fff;
+  --wt-door-open: #eef4f8;
+  --wt-glow: #f2b134;
+  --wt-radius: 16px;
+}
+html[data-wintertide='globe'][data-theme^='dark'] {
+  --wt-card: #121d30;
+  --wt-card-ink: #e8f0f8;
+  --wt-card-muted: #9fb1c6;
+  --wt-door-open: #0a1220;
+}

@@ -6,12 +6,21 @@ Composer prefixes match class names letter for letter, and the CI's standards jo
 
 ## What this extension is
 
-_Fill this in: what it does, for whom, and the decisions behind it._
+A Christmas theme with three looks (post = Night Post, globe = Snowglobe, paper = Papercut) and a
+switcher. Shared core: guest welcome with countdown + newest guest-visible discussions, member band
+(unread capped at 100, cached 2 min), a 24-door advent calendar (`wintertide-doors`, opens in
+`wintertide-door-opens`), admin page. Scope + plan: Command Center notes `christmas-theme-*.md`.
 
-It was generated from `ernestdefoe/flarum-extension-template`. The example **Item** (model, JSON:API
-resource `wintertide-items`, policy, migration, `/items` page, admin setting, permission,
-notification and tests) shows every piece wired the Floxum-100 way: replace it with the real feature,
-keeping the shape.
+Decisions not to re-derive:
+- NOTHING goes in forum.js/forum.css. `Content\InjectWintertide` links one look's CSS and the
+  published script (`Assets\Publisher`: js/dist/forum.js wrapped as core wraps it, base.css +
+  resources/css/<look>.css) only in season. Outside it: 0 bytes, 0 queries (SeasonTest proves it
+  against the extension disabled). Forum phrases live under `theme.*`, sent in the payload in season.
+- No PublishOnEnable: resolving the publisher during enable builds the API router early and every
+  later route 404s in tests (Festoon's trap). The first page publishes; the cache key carries the version.
+- Doors and the welcome show only what a GUEST can read, for everyone (LeakTest). A door re-checks
+  at read time; a gone discussion turns its door into a tip.
+- Look-specific phrases: list them in OWN_WORDS (state.ts) so the locale check sees them.
 
 ## First steps after generating
 

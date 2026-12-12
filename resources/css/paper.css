@@ -1,0 +1,28 @@
+/* Papercut: Nordic paper-cut layers. Art comes in the look pass; these are its colours. */
+html[data-wintertide='paper'] {
+  --wt-hero-bg: #cfe3d6;
+  --wt-hero-ink: #0f2a20;
+  --wt-hero-muted: #2f4a3e;
+  --wt-accent: #c8323c;
+  --wt-accent-ink: #fff;
+  --wt-card: #fff;
+  --wt-card-ink: #14201b;
+  --wt-card-muted: #52615a;
+  --wt-door: #fff;
+  --wt-door-ink: #0f4d3a;
+  --wt-door-open: #eef4ef;
+  --wt-glow: #9a1f28;
+  --wt-radius: 4px;
+}
+html[data-wintertide='paper'][data-theme^='dark'] {
+  --wt-hero-bg: #0b3a2c;
+  --wt-hero-ink: #fff;
+  --wt-hero-muted: #cfe3d6;
+  --wt-card: #13211c;
+  --wt-card-ink: #eaf2ed;
+  --wt-card-muted: #9db3a8;
+  --wt-door: #183128;
+  --wt-door-ink: #eaf2ed;
+  --wt-door-open: #0c1613;
+  --wt-glow: #e2ad3b;
+}
