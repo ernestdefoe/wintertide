@@ -26,7 +26,6 @@ class Publisher
 {
     public const DIR = 'extensions/ernestdefoe-wintertide';
 
-
     private const ROOT = __DIR__.'/../..';
 
     private Filesystem $assets;

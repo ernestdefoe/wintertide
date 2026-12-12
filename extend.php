@@ -48,7 +48,6 @@ return [
     (new Extend\Event())
         ->subscribe(Publisher::class),
 
-
     // With fof/discussion-views the advent doors go to the most-viewed discussions, not the most-replied.
     (new Extend\Conditional())
         ->whenExtensionEnabled('fof-discussion-views', fn (): array => [

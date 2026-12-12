@@ -9,7 +9,6 @@ use ErnestDefoe\Wintertide\Advent\Door;
 use ErnestDefoe\Wintertide\Advent\DoorOpen;
 use ErnestDefoe\Wintertide\Advent\Picker;
 use ErnestDefoe\Wintertide\Config;
-use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\AbstractDatabaseResource;
 use Flarum\Api\Schema;
@@ -30,8 +29,7 @@ class DoorOpenResource extends AbstractDatabaseResource
         private readonly Config $config,
         private readonly Picker $picker,
         private readonly TranslatorInterface $translator
-    )
-    {
+    ) {
     }
 
     public function type(): string
