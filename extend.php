@@ -18,8 +18,8 @@ use ErnestDefoe\Wintertide\Api\DoorResource;
 use ErnestDefoe\Wintertide\Assets\Publisher;
 use ErnestDefoe\Wintertide\Content\InjectWintertide;
 use ErnestDefoe\Wintertide\Listener\ValidateSettings;
-use Flarum\Settings\Event\Saving;
 use Flarum\Extend;
+use Flarum\Settings\Event\Saving;
 
 return [
     (new Extend\Frontend('forum'))
