@@ -57,6 +57,7 @@ class Welcome
                 // Members who hide their online status aren't counted, as core's own list leaves them out.
                 'online' => User::query()
                     ->where('last_seen_at', '>', Carbon::now()->subMinutes(5))
+                    ->limit(1000)
                     ->get(['id', 'preferences'])
                     ->filter(fn (User $user): bool => $user->getPreference('discloseOnline') !== false)
                     ->count(),

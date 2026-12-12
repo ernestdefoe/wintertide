@@ -6,6 +6,7 @@ ernestdefoe-wintertide:
       help: The theme shows from the first day to the last, in the forum's time zone, and the forum looks as usual the rest of the year. The window may run over New Year.
       timezone: Time zone
       timezone_help: Leave empty to use Festoon's time zone, or the server's.
+      placeholder: MM-DD
       invalid_day: Use a month and day like 11-24.
       invalid_timezone: That isn't a time zone PHP knows, like Europe/Berlin.
     looks:

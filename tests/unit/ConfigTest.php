@@ -73,9 +73,9 @@ class ConfigTest extends TestCase
     }
 
     #[Test]
-    public function an_unknown_look_is_the_default(): void
+    public function only_the_three_looks_are_known(): void
     {
-        $this->assertSame('post', $this->config(['ernestdefoe-wintertide.look' => 'tinsel'])->defaultLook());
+        $this->assertNull($this->config()->look('tinsel'));
         $this->assertSame('paper', $this->config(['ernestdefoe-wintertide.look' => 'paper'])->defaultLook());
     }
 

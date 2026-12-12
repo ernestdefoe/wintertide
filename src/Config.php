@@ -78,7 +78,7 @@ class Config
 
     public function defaultLook(): string
     {
-        return $this->look($this->string('ernestdefoe-wintertide.look')) ?? self::LOOKS[0];
+        return $this->string('ernestdefoe-wintertide.look');
     }
 
     /** A known look's id, or null. */

@@ -54,7 +54,10 @@ class InjectWintertide
         $chosen = $parts['switcher']
             ? ($actor->isGuest() ? $request->getCookieParams()[self::COOKIE] ?? null : $actor->getPreference('wintertideLook'))
             : null;
-        $look = $preview ?? $this->config->look($chosen) ?? $this->config->defaultLook();
+        $look = $preview ?? $this->config->look($chosen) ?? $this->config->look($this->config->defaultLook());
+        if ($look === null) {
+            return;
+        }
         $looks = array_intersect_key($urls, array_flip(Config::LOOKS));
 
         $document->extraAttributes['data-wintertide'] = $look;

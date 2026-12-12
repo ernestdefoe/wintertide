@@ -18,12 +18,20 @@ export default [
         setting: `${KEY}.starts`,
         type: 'text',
         label: t('ernestdefoe-wintertide.admin.season.starts'),
-        placeholder: '11-24',
+        placeholder: t('ernestdefoe-wintertide.admin.season.placeholder'),
         help: t('ernestdefoe-wintertide.admin.season.help'),
       }),
       100
     )
-    .setting(() => ({ setting: `${KEY}.ends`, type: 'text', label: t('ernestdefoe-wintertide.admin.season.ends'), placeholder: '01-06' }), 95)
+    .setting(
+      () => ({
+        setting: `${KEY}.ends`,
+        type: 'text',
+        label: t('ernestdefoe-wintertide.admin.season.ends'),
+        placeholder: t('ernestdefoe-wintertide.admin.season.placeholder'),
+      }),
+      95
+    )
     .setting(
       () => ({
         setting: `${KEY}.timezone`,
