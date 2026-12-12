@@ -33,8 +33,6 @@ export interface Payload {
   strings: Record<string, string>;
 }
 
-const LOOK_KEY = 'wintertide.look';
-
 /** The phrases a look words its own way. */
 const OWN_WORDS = [
   'ernestdefoe-wintertide.theme.post.hero.kicker',
@@ -82,10 +80,7 @@ export default class WintertideState {
 
   constructor(data: Payload) {
     this.data = data;
-    // Core creates app.session after the initializers run, so who is looking comes from the payload here.
-    const signedIn = !!(app.data.session as { userId?: number } | undefined)?.userId;
-    const guestLook = signedIn || data.preview ? null : (stored(LOOK_KEY) as Look | null);
-    this.look = guestLook && guestLook in data.looks ? guestLook : data.look;
+    this.look = data.look;
     this.picked = data.open;
   }
 
@@ -103,8 +98,13 @@ export default class WintertideState {
     const link = document.getElementById('wintertide-look') as HTMLLinkElement | null;
     if (link) link.href = this.data.looks[look];
 
-    if (app.session.user) app.session.user.savePreferences({ wintertideLook: look });
-    else store(LOOK_KEY, look);
+    if (app.session.user) {
+      app.session.user.savePreferences({ wintertideLook: look });
+    } else {
+      // Read by the server, so the next page arrives in this look without fetching another.
+      const path = new URL(app.forum.attribute<string>('baseUrl')).pathname || '/';
+      document.cookie = `wintertide_look=${look}; path=${path}; max-age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+    }
   }
 
   /** Whole days to Christmas in the forum's time zone (the server says which day it is). */

@@ -41,6 +41,7 @@ class QueryCountTest extends TestCase
         $this->assertQueryCountStable(
             seed: $this->seed(...),
             makeRequest: function (?int $actor) {
+                mt_srand(42);
                 // Picked afresh each time, so every count includes the picking.
                 $this->database()->table('wintertide_doors')->delete();
 
@@ -60,6 +61,8 @@ class QueryCountTest extends TestCase
                 $cache = $this->app()->getContainer()->make(Repository::class);
                 $cache->forget('ernestdefoe-wintertide.welcome');
                 $cache->forget('ernestdefoe-wintertide.unread.'.($actor ?? 0));
+                // Core's CollectGarbage cleans up on a 2% draw of mt_rand; seed it so the draw misses.
+                mt_srand(42);
                 // Core writes last_seen_at at most once a minute: keep it fresh so that write never lands in one count.
                 $this->database()->table('users')->update(['last_seen_at' => Carbon::now()]);
 

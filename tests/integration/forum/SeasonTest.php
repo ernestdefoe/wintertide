@@ -40,6 +40,8 @@ class SeasonTest extends TestCase
             $this->sendCountingQueries($this->request('GET', '/', ['authenticatedAs' => $actor]));
             $least = PHP_INT_MAX;
             for ($run = 0; $run < 3; $run++) {
+                // Core's CollectGarbage cleans up on a 2% draw of mt_rand; seed it so the draw misses.
+                mt_srand(42);
                 [$response, $queries] = $this->sendCountingQueries($this->request('GET', '/', ['authenticatedAs' => $actor]));
                 $this->assertSame(200, $response->getStatusCode());
                 $least = min($least, count($queries));
@@ -91,6 +93,7 @@ class SeasonTest extends TestCase
         $this->assertMatchesRegularExpression('~<link rel="stylesheet" id="wintertide-look" href="[^"]*/extensions/ernestdefoe-wintertide/post-[0-9a-f]{10}\.css">~', $body);
         $this->assertMatchesRegularExpression('~<script src="[^"]*/extensions/ernestdefoe-wintertide/js-[0-9a-f]{10}\.js"></script>~', $body);
         $this->assertSame(1, preg_match_all('~<link[^>]+/extensions/ernestdefoe-wintertide/~', $body), 'Only the active look is linked.');
+        $this->assertStringNotContainsString('<script>try', $body, 'No inline script.');
     }
 
     #[Test]
@@ -103,6 +106,19 @@ class SeasonTest extends TestCase
         $body = (string) $this->send($this->request('GET', '/', ['authenticatedAs' => 2]))->getBody();
 
         $this->assertStringContainsString('data-wintertide="globe"', $body);
+    }
+
+    #[Test]
+    public function a_guest_sees_the_look_they_chose_and_only_that_one_is_linked(): void
+    {
+        $this->extension('ernestdefoe-wintertide');
+
+        $body = (string) $this->send($this->request('GET', '/')->withCookieParams(['wintertide_look' => 'paper']))->getBody();
+        $nonsense = (string) $this->send($this->request('GET', '/')->withCookieParams(['wintertide_look' => '"><script>']))->getBody();
+
+        $this->assertStringContainsString('data-wintertide="paper"', $body);
+        $this->assertMatchesRegularExpression('~<link rel="stylesheet" id="wintertide-look" href="[^"]*/paper-[0-9a-f]{10}\.css">~', $body);
+        $this->assertStringContainsString('data-wintertide="post"', $nonsense);
     }
 
     #[Test]

@@ -370,6 +370,10 @@ html:not(#x-hi) .Wintertide-reveal a:hover strong {
   .Wintertide-band .Wintertide-button--primary {
     margin-left: 0;
   }
+  /* One newest discussion is enough on a phone: the list is right below. */
+  .Wintertide-latest-item:not(.Wintertide-latest-item--1) {
+    display: none;
+  }
   .Wintertide-advent--side {
     display: none;
   }

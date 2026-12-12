@@ -45,6 +45,15 @@ app.initializers.add('ernestdefoe-wintertide', () => {
     });
   }
 
+  // On the Tags page, Snowglobe lights the windows of tags with posts since the visitor last caught up.
+  if (parts.wall) {
+    extend('flarum/tags/forum/components/TagsPage', 'tagTileView', function (vnode: any, tag: any) {
+      const last: Date | null | undefined = tag.lastPostedAt?.();
+      const since: Date = app.session.user?.markedAllAsReadAt?.() || new Date(Date.now() - 864e5);
+      if (last && last > since && vnode?.attrs) vnode.attrs.className = `${vnode.attrs.className || ''} Wintertide-lit`;
+    });
+  }
+
   if (parts.switcher && !data.preview) {
     extend('flarum/forum/components/HeaderSecondary', 'items', function (items: ItemList<Mithril.Children>) {
       items.add('wintertide-look', <LookSwitcher state={state} />, 15);

@@ -17,13 +17,15 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  * no script and no query (the settings it reads are loaded once per request anyway).
  *
  * Inside it the page links the stylesheet of one look and the theme's script, which is not part of
- * forum.js. The look is the admin's preview, else the member's choice, else the default; a guest's
- * choice lives in their browser, so a line of script in <head> swaps the stylesheet before the page
- * is painted.
+ * forum.js. The look is the admin's preview, else the visitor's choice (a member's preference, a
+ * guest's cookie), else the default.
  */
 class InjectWintertide
 {
     public const PREVIEW = 'wintertide';
+
+    /** A guest's chosen look: a preference they set with the switcher, read here so the page arrives in it. */
+    public const COOKIE = 'wintertide_look';
 
     public function __construct(
         private readonly Config $config,
@@ -47,16 +49,17 @@ class InjectWintertide
         $actor = RequestUtil::getActor($request);
         $parts = $this->config->parts();
         $preview = $actor->isAdmin() ? $this->config->look($request->getQueryParams()[self::PREVIEW] ?? null) : null;
-        $look = $preview ?? $this->config->look($actor->getPreference('wintertideLook')) ?? $this->config->defaultLook();
+        $chosen = $parts['switcher']
+            ? ($actor->isGuest() ? $request->getCookieParams()[self::COOKIE] ?? null : $actor->getPreference('wintertideLook'))
+            : null;
+        $look = $preview ?? $this->config->look($chosen) ?? $this->config->defaultLook();
         $looks = array_intersect_key($urls, array_flip(Config::LOOKS));
 
         $document->extraAttributes['data-wintertide'] = $look;
-        $document->head[] = '<link rel="stylesheet" id="wintertide-look" href="'.e($looks[$look]).'">';
-
-        if ($actor->isGuest() && $parts['switcher'] && $preview === null) {
-            $document->head[] = '<script>try{var w='.json_encode($looks, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG).',l=localStorage.getItem("wintertide.look");'
-                .'if(w[l]){document.documentElement.setAttribute("data-wintertide",l);document.getElementById("wintertide-look").href=w[l]}}catch(e){l=null}</script>';
+        if ($parts['wall']) {
+            $document->extraAttributes['data-wintertide-wall'] = '';
         }
+        $document->head[] = '<link rel="stylesheet" id="wintertide-look" href="'.e($looks[$look]).'">';
 
         $document->js[] = $urls['js'];
 
