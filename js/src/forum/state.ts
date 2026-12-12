@@ -82,7 +82,9 @@ export default class WintertideState {
 
   constructor(data: Payload) {
     this.data = data;
-    const guestLook = app.session.user || data.preview ? null : (stored(LOOK_KEY) as Look | null);
+    // Core creates app.session after the initializers run, so who is looking comes from the payload here.
+    const signedIn = !!(app.data.session as { userId?: number } | undefined)?.userId;
+    const guestLook = signedIn || data.preview ? null : (stored(LOOK_KEY) as Look | null);
     this.look = guestLook && guestLook in data.looks ? guestLook : data.look;
     this.picked = data.open;
   }

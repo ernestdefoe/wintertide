@@ -35,11 +35,16 @@ class SeasonTest extends TestCase
     {
         $counts = [];
         foreach (['guest' => null, 'member' => 2] as $who => $actor) {
-            // Warm the caches first, so both runs count the same work.
+            // Warm the caches first, so both runs count the same work, then take the least of three:
+            // core's own occasional writes (session clean-up, last seen) must not land in one count.
             $this->sendCountingQueries($this->request('GET', '/', ['authenticatedAs' => $actor]));
-            [$response, $queries] = $this->sendCountingQueries($this->request('GET', '/', ['authenticatedAs' => $actor]));
-            $this->assertSame(200, $response->getStatusCode());
-            $counts[$who] = count($queries);
+            $least = PHP_INT_MAX;
+            for ($run = 0; $run < 3; $run++) {
+                [$response, $queries] = $this->sendCountingQueries($this->request('GET', '/', ['authenticatedAs' => $actor]));
+                $this->assertSame(200, $response->getStatusCode());
+                $least = min($least, count($queries));
+            }
+            $counts[$who] = $least;
             $counts["{$who}Body"] = (string) $response->getBody();
         }
 

@@ -62,7 +62,7 @@ export default class WintertideHero extends Component<Attrs> {
             ) : null}
           </div>
           <div className="Wintertide-hero-side">
-            <div className={'Wintertide-art' + (this.shaken ? ' is-shaken' : '')} key={this.shaken} aria-live="polite">
+            <div className={'Wintertide-art' + (this.shaken ? ` is-shaken-${(this.shaken % 2) + 1}` : '')} aria-live="polite">
               {left > 0 ? (
                 <p className="Wintertide-countdown">
                   <b>{left}</b>
