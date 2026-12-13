@@ -11,6 +11,7 @@ A Christmas theme for [Flarum 2](https://flarum.org) with three looks to choose 
 - **A welcome for guests** on the front page: what the forum is, a countdown to Christmas, the forum's numbers and its three newest discussions. In Snowglobe, tap the globe to shake it.
 - **A band for members** in its place: a greeting by their own clock, how many discussions have posts they haven't read, and their new alerts.
 - **An advent calendar** beside the list (on phones, a strip right under the welcome). A door opens each day of December and the earlier ones stay openable. Two doors in three hold one of the most-read discussions of the month before; the rest hold a tip. Members keep their opened doors on every device; guests keep theirs in the browser.
+  Running Wintertide together with Giveaways' advent calendar shows two calendars. Switch one off: turn off **Advent calendar** in Wintertide's settings, or don't publish a December calendar in Giveaways.
 - **Three looks.** You pick the default; visitors can choose their own from the header.
 - **Only in season.** You set the first and last day (November 24 to January 6 by default). The rest of the year the forum is exactly as it would be without the extension: no stylesheet, no script, no queries.
 
