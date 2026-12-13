@@ -32,7 +32,7 @@ export default class AdventCard extends Component<Attrs> {
     return (
       <section
         className={`Wintertide-advent Wintertide-advent--${this.attrs.place}${shown ? '' : ' is-folded'}`}
-        aria-label={state.t('ernestdefoe-wintertide.theme.advent.title')}
+        aria-label={state.text('ernestdefoe-wintertide.theme.advent.title')}
       >
         <h2 className="Wintertide-advent-title">
           {folds ? (
@@ -74,7 +74,9 @@ export default class AdventCard extends Component<Attrs> {
           className={classes.join(' ')}
           disabled={locked || !state.doors}
           aria-label={
-            locked ? state.t('ernestdefoe-wintertide.theme.advent.locked', { day }) : state.t('ernestdefoe-wintertide.theme.advent.door', { day })
+            locked
+              ? state.text('ernestdefoe-wintertide.theme.advent.locked', { day })
+              : state.text('ernestdefoe-wintertide.theme.advent.door', { day })
           }
           aria-pressed={day === state.picked ? 'true' : 'false'}
           onclick={() => state.open(day)}

@@ -1,4 +1,5 @@
 import app from 'flarum/forum/app';
+import extractText from 'flarum/common/utils/extractText';
 
 export type Look = 'post' | 'globe' | 'paper';
 
@@ -89,6 +90,11 @@ export default class WintertideState {
     const own = key.replace('.theme.', `.theme.${this.look}.`);
 
     return app.translator.trans(OWN_WORDS.includes(own) ? own : key, params);
+  }
+
+  /** The same phrase as plain text, for attributes such as aria-label. */
+  text(key: string, params: Record<string, unknown> = {}): string {
+    return extractText(this.t(key, params));
   }
 
   setLook(look: Look): void {

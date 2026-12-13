@@ -18,7 +18,7 @@ export default class LookSwitcher extends Component<Attrs> {
         className="Wintertide-switcher"
         buttonClassName="Button Button--link"
         icon="fas fa-snowflake"
-        accessibleToggleLabel={state.t('ernestdefoe-wintertide.theme.switcher.label')}
+        accessibleToggleLabel={state.text('ernestdefoe-wintertide.theme.switcher.label')}
       >
         {(Object.keys(state.data.looks) as Look[]).map((look) => (
           <Button active={state.look === look} icon={state.look === look ? 'fas fa-check' : true} onclick={() => state.setLook(look)}>

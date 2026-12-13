@@ -65,7 +65,7 @@ app.initializers.add('ernestdefoe-wintertide', () => {
 
     // The same choice on the member's Settings page, saved with their account.
     extend('flarum/forum/components/SettingsPage', 'settingsItems', function (items: ItemList<Mithril.Children>) {
-      const options = Object.fromEntries((Object.keys(LOOK_NAMES) as Look[]).map((look) => [look, String(state.t(LOOK_NAMES[look]))]));
+      const options = Object.fromEntries((Object.keys(LOOK_NAMES) as Look[]).map((look) => [look, state.text(LOOK_NAMES[look])]));
 
       items.add(
         'wintertide',
