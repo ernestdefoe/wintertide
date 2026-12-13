@@ -94,9 +94,30 @@ export default class WintertideHero extends Component<Attrs> {
   countdown() {
     const state = this.attrs.state;
     const left = state.daysLeft();
+    // Snowglobe's globe shakes when tapped, like the button under it.
+    const shakes = state.look === 'globe' && !state.data.calm;
+    const shake = () => this.shaken++;
 
     return (
-      <div className={'Wintertide-art' + (this.shaken ? ` is-shaken-${(this.shaken % 2) + 1}` : '')} aria-live="polite">
+      <div
+        className={'Wintertide-art' + (this.shaken ? ` is-shaken-${(this.shaken % 2) + 1}` : '') + (shakes ? ' is-shakable' : '')}
+        aria-live="polite"
+        role={shakes ? 'button' : undefined}
+        tabindex={shakes ? 0 : undefined}
+        aria-label={shakes ? state.text('ernestdefoe-wintertide.theme.hero.shake') : undefined}
+        onclick={shakes ? shake : undefined}
+        onkeydown={
+          shakes
+            ? (e: KeyboardEvent) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  shake();
+                }
+              }
+            : undefined
+        }
+      >
+        <span className="Wintertide-art-snow" aria-hidden="true" />
         {left > 0 ? (
           <p className="Wintertide-countdown">
             <b>{left}</b>

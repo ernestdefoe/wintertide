@@ -126,6 +126,9 @@ html:not(#x-hi) .Wintertide-band .Wintertide-button--primary {
 .Wintertide-art {
   position: relative;
 }
+.Wintertide-art-snow {
+  display: none;
+}
 .Wintertide-countdown {
   margin: 0;
   text-align: center;
