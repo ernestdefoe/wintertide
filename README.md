@@ -30,9 +30,11 @@ The welcome and the doors only ever show discussions a guest can read, whoever i
 
 ```sh
 composer require ernestdefoe/wintertide
+php flarum extension:enable ernestdefoe-wintertide
+php flarum cache:clear
 ```
 
-Then enable it in your admin panel under Extensions. Festoon is installed with it.
+Enabling runs its migrations. Festoon is installed with it.
 
 ## Update
 
