@@ -96,16 +96,27 @@ class InjectWintertide
         $locale = $this->translator->getLocale();
         $key = 'ernestdefoe-wintertide.strings.'.$locale.'.'.md5(Config::version());
 
-        /** @var array<string, string> */
-        return $this->cache->rememberForever($key, function (): array {
-            $catalogue = $this->translator->getCatalogue();
-            $messages = [];
+        $cached = $this->cache->get($key);
+        if (is_array($cached) && $cached !== []) {
+            /** @var array<string, string> $cached */
+            return $cached;
+        }
 
-            do {
-                $messages += $catalogue->all('messages');
-            } while ($catalogue = $catalogue->getFallbackCatalogue());
+        $catalogue = $this->translator->getCatalogue();
+        $messages = [];
 
-            return array_filter($messages, fn (mixed $value, string $key): bool => str_starts_with($key, 'ernestdefoe-wintertide.theme.') && is_string($value), ARRAY_FILTER_USE_BOTH);
-        });
+        do {
+            $messages += $catalogue->all('messages');
+        } while ($catalogue = $catalogue->getFallbackCatalogue());
+
+        $strings = array_filter($messages, fn (mixed $value, string $key): bool => str_starts_with($key, 'ernestdefoe-wintertide.theme.') && is_string($value), ARRAY_FILTER_USE_BOTH);
+
+        // Never keep an empty set: a translation catalogue built before the extension was enabled
+        // would otherwise leave the theme without its words until the cache is cleared.
+        if ($strings !== []) {
+            $this->cache->forever($key, $strings);
+        }
+
+        return $strings;
     }
 }
