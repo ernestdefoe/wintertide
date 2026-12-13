@@ -32,20 +32,20 @@ app.initializers.add('ernestdefoe-wintertide', () => {
 
   override('flarum/forum/components/IndexPage', 'hero', function (original: () => Mithril.Children) {
     if (!onFrontPage()) return original();
-    if (!app.session.user && parts.hero) return <WintertideHero state={state} />;
-    if (app.session.user && parts.band) return <MemberBand state={state} />;
 
-    return original();
+    let hero: Mithril.Children = original();
+    if (!app.session.user && parts.hero) hero = <WintertideHero state={state} />;
+    if (app.session.user && parts.band) hero = <MemberBand state={state} />;
+
+    // On phones the calendar folds into a strip right under the welcome, ahead of the sidebar's
+    // widgets, which a phone stacks above the list. Wider screens show the sidebar card instead.
+    return parts.advent ? [hero, <div className="container Wintertide-strip">{<AdventCard state={state} place="inline" />}</div>] : hero;
   });
 
   if (parts.advent) {
     // Beside the sidebar's nav, not inside it: themes like Bespoke move the nav into the header and hide it.
     override('flarum/forum/components/IndexPage', 'sidebar', function (original: () => Mithril.Children) {
       return onFrontPage() ? [original(), <AdventCard state={state} place="side" />] : original();
-    });
-
-    extend('flarum/forum/components/IndexPage', 'contentItems', function (items: ItemList<Mithril.Children>) {
-      if (onFrontPage()) items.add('wintertide-advent', <AdventCard state={state} place="inline" />, 110);
     });
   }
 

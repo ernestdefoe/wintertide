@@ -346,8 +346,8 @@ html:not(#x-hi) .Wintertide-advent.is-folded .Wintertide-advent-title {
   margin: 0;
 }
 
-/* The sidebar card beside the list; above the list on phones. */
-.Wintertide-advent--inline {
+/* The sidebar card beside the list; on phones a strip right under the welcome. */
+.Wintertide-strip {
   display: none;
 }
 
@@ -427,11 +427,11 @@ html[data-bespoke-side]:not(#x-hi) .Wintertide-band .Wintertide-band-inner {
   .Wintertide-advent--side {
     display: none;
   }
-  .Wintertide-advent--inline {
+  .Wintertide-strip {
     display: block;
   }
   html:not(#x-hi) .Wintertide-advent--inline {
-    margin: 0 0 16px;
+    margin: 12px 0 4px;
   }
   .Wintertide-doors {
     gap: 5px;
