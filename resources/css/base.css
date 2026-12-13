@@ -311,7 +311,7 @@ html:not(#x-hi) .Wintertide-reveal a:hover strong {
 html:not(#x-hi) .Wintertide-advent-toggle {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   width: 100%;
   min-height: 32px;
@@ -338,6 +338,9 @@ html:not(#x-hi) .Wintertide-advent-toggle {
 }
 .Wintertide-advent-toggle small {
   margin-left: auto;
+}
+html:not(#x-hi) .Wintertide-advent.is-folded {
+  padding-block: 8px;
 }
 html:not(#x-hi) .Wintertide-advent.is-folded .Wintertide-advent-title {
   margin: 0;

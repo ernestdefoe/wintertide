@@ -81,10 +81,12 @@ export default class WintertideHero extends Component<Attrs> {
             <span>{state.t(phrase, { count: welcome[key] })}</span>
           </li>
         ))}
-        <li className="Wintertide-stat Wintertide-stat--online">
-          <b>{fmt(welcome.online)}</b>
-          <span>{state.t('ernestdefoe-wintertide.theme.hero.stats.online')}</span>
-        </li>
+        {welcome.online > 0 ? (
+          <li className="Wintertide-stat Wintertide-stat--online">
+            <b>{fmt(welcome.online)}</b>
+            <span>{state.t('ernestdefoe-wintertide.theme.hero.stats.online')}</span>
+          </li>
+        ) : null}
       </ul>
     );
   }
