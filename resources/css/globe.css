@@ -81,7 +81,7 @@ html[data-wintertide='globe'] .Wintertide-art {
 html[data-wintertide='globe'] .Wintertide-art::before {
   content: '';
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 0;
   width: 280px;
   height: 280px;
@@ -104,7 +104,7 @@ html[data-wintertide='globe'] .Wintertide-art:focus-visible {
 html[data-wintertide='globe'] .Wintertide-art-snow {
   display: block;
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 0;
   z-index: 1;
   width: 280px;
@@ -117,8 +117,8 @@ html[data-wintertide='globe'] .Wintertide-art-snow::before,
 html[data-wintertide='globe'] .Wintertide-art-snow::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   top: -100%;
   height: 200%;
   background-image: radial-gradient(3px 3px at 12% 18%, #fff 50%, transparent 55%), radial-gradient(2px 2px at 34% 42%, #fff 50%, transparent 55%),
@@ -199,8 +199,8 @@ html[data-wintertide='globe'] .Wintertide-art.is-shaken-2 .Wintertide-art-snow::
 html[data-wintertide='globe'] .Wintertide-art::after {
   content: '';
   position: absolute;
-  left: 30px;
-  right: 30px;
+  inset-inline-start: 30px;
+  inset-inline-end: 30px;
   bottom: 0;
   height: 76px;
   background: linear-gradient(#d62839, #8f1523);
@@ -208,8 +208,8 @@ html[data-wintertide='globe'] .Wintertide-art::after {
 }
 html[data-wintertide='globe'] .Wintertide-countdown {
   position: absolute;
-  left: 30px;
-  right: 30px;
+  inset-inline-start: 30px;
+  inset-inline-end: 30px;
   bottom: 12px;
   z-index: 1;
   color: #fff;
@@ -229,7 +229,8 @@ html[data-wintertide='globe'] .Wintertide-countdown span {
 html[data-wintertide='globe']:not(#x-hi) .Wintertide-latest a {
   position: relative;
   height: 100%;
-  padding: 12px 14px 12px 52px;
+  padding-block: 12px;
+  padding-inline: 52px 14px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.08);
@@ -245,7 +246,7 @@ html[data-wintertide='globe']:not(#x-hi) .Wintertide-latest small {
 html[data-wintertide='globe'] .Wintertide-latest a::before {
   content: '';
   position: absolute;
-  left: 14px;
+  inset-inline-start: 14px;
   top: 18px;
   width: 26px;
   height: 26px;
@@ -255,7 +256,7 @@ html[data-wintertide='globe'] .Wintertide-latest a::before {
 html[data-wintertide='globe'] .Wintertide-latest a::after {
   content: '';
   position: absolute;
-  left: 23px;
+  inset-inline-start: 23px;
   top: 12px;
   width: 8px;
   height: 7px;
@@ -295,11 +296,11 @@ html[data-wintertide='globe']:not(#x-hi) .Wintertide-door {
 html[data-wintertide='globe'] .Wintertide-door::before {
   content: '';
   position: absolute;
-  left: 50%;
+  inset-inline-start: 50%;
   top: -7px;
   width: 9px;
   height: 6px;
-  margin-left: -4.5px;
+  margin-inline-start: -4.5px;
   border-radius: 2px;
   background: #b8c4d1;
 }
@@ -377,18 +378,18 @@ html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTil
   }
   html[data-wintertide='globe'] .Wintertide-art::before,
   html[data-wintertide='globe'] .Wintertide-art-snow {
-    left: 8px;
+    inset-inline-start: 8px;
     width: 224px;
     height: 224px;
   }
   html[data-wintertide='globe'] .Wintertide-art::after {
-    left: 24px;
-    right: 24px;
+    inset-inline-start: 24px;
+    inset-inline-end: 24px;
     height: 62px;
   }
   html[data-wintertide='globe'] .Wintertide-countdown {
-    left: 24px;
-    right: 24px;
+    inset-inline-start: 24px;
+    inset-inline-end: 24px;
     bottom: 8px;
   }
   html[data-wintertide='globe'] .Wintertide-shake {

@@ -27,7 +27,7 @@ html:not(#x-hi) .Wintertide-hero {
   padding: 40px 0 34px;
   background: var(--wt-hero-bg);
   color: var(--wt-hero-ink);
-  text-align: left;
+  text-align: start;
 }
 .Wintertide-hero-inner {
   position: relative;
@@ -187,7 +187,7 @@ html:not(#x-hi) .Wintertide-band {
   padding: 18px 0;
   background: var(--wt-hero-bg);
   color: var(--wt-hero-ink);
-  text-align: left;
+  text-align: start;
 }
 .Wintertide-band-inner {
   display: flex;
@@ -221,7 +221,7 @@ html:not(#x-hi) .Wintertide-slip {
   text-decoration: none;
 }
 .Wintertide-band .Wintertide-button--primary {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* ---------- advent calendar ---------- */
@@ -321,7 +321,7 @@ html:not(#x-hi) .Wintertide-advent-toggle {
   padding: 0;
   border: 0;
   font: inherit;
-  text-align: left;
+  text-align: start;
   background: none;
   color: inherit;
   cursor: pointer;
@@ -331,8 +331,8 @@ html:not(#x-hi) .Wintertide-advent-toggle {
   flex: none;
   width: 8px;
   height: 8px;
-  margin-left: 4px;
-  border-right: 2px solid currentColor;
+  margin-inline-start: 4px;
+  border-inline-end: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: translateY(-3px) rotate(45deg);
 }
@@ -340,7 +340,7 @@ html:not(#x-hi) .Wintertide-advent-toggle {
   transform: translateY(2px) rotate(-135deg);
 }
 .Wintertide-advent-toggle small {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 html:not(#x-hi) .Wintertide-advent.is-folded {
   padding-block: 8px;
@@ -357,8 +357,8 @@ html:not(#x-hi) .Wintertide-advent.is-folded .Wintertide-advent-title {
 /* Bespoke draws the hero as a rounded card with no side padding: give its contents room inside it. */
 html[data-bespoke-side]:not(#x-hi) .Wintertide-hero .Wintertide-hero-inner,
 html[data-bespoke-side]:not(#x-hi) .Wintertide-band .Wintertide-band-inner {
-  padding-left: 40px;
-  padding-right: 40px;
+  padding-inline-start: 40px;
+  padding-inline-end: 40px;
 }
 
 /* ---------- falling snow in the welcome ---------- */
@@ -413,15 +413,15 @@ html[data-bespoke-side]:not(#x-hi) .Wintertide-band .Wintertide-band-inner {
   }
   html[data-bespoke-side]:not(#x-hi) .Wintertide-hero .Wintertide-hero-inner,
   html[data-bespoke-side]:not(#x-hi) .Wintertide-band .Wintertide-band-inner {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-inline-start: 18px;
+    padding-inline-end: 18px;
   }
   .Wintertide-hero-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
   .Wintertide-band .Wintertide-button--primary {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   /* One newest discussion is enough on a phone: the list is right below. */
   .Wintertide-latest-item:not(.Wintertide-latest-item--1) {

@@ -78,8 +78,9 @@ html[data-wintertide='paper']:not(#x-hi) .Wintertide-button:not(.Wintertide-butt
 }
 html[data-wintertide='paper'] .Wintertide-stat {
   min-width: 0;
-  padding: 0 18px 0 0;
-  text-align: left;
+  padding-block: 0;
+  padding-inline: 0 18px;
+  text-align: start;
 }
 html[data-wintertide='paper'] .Wintertide-stat b {
   font-size: 26px;
@@ -131,7 +132,7 @@ html[data-wintertide='paper'] .Wintertide-latest-item {
 html[data-wintertide='paper'] .Wintertide-latest-item::before {
   content: '';
   position: absolute;
-  left: 50%;
+  inset-inline-start: 50%;
   top: 0;
   width: 1.5px;
   height: calc(var(--wt-string) + 8px);
@@ -146,10 +147,10 @@ html[data-wintertide='paper'] .Wintertide-latest a::after {
   content: '';
   position: absolute;
   top: 7px;
-  left: 50%;
+  inset-inline-start: 50%;
   width: 8px;
   height: 8px;
-  margin-left: -4px;
+  margin-inline-start: -4px;
   border-radius: 50%;
   background: var(--wt-hero-bg);
 }
@@ -178,8 +179,8 @@ html[data-wintertide='paper']:not(#x-hi) .Wintertide-band {
 html[data-wintertide='paper'] .Wintertide-band::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: -10px;
   height: 10px;
   background: radial-gradient(circle at 10px 0, var(--wt-green) 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x;
@@ -219,8 +220,8 @@ html[data-wintertide='paper'] .Wintertide-door::before {
 }
 html[data-wintertide='paper'] .Wintertide-door span {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 12%;
 }
 html[data-wintertide='paper'] .Wintertide-doors li:nth-child(3n + 2) .Wintertide-door {
