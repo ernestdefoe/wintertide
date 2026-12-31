@@ -135,9 +135,7 @@ class DoorResource extends AbstractDatabaseResource
             return $tips[$door->tip % count($tips)] ?? '';
         }
 
-        $tip = $this->translator->trans(self::TIPS[$door->day % count(self::TIPS)]);
-
-        return is_string($tip) ? $tip : '';
+        return $this->translator->trans(self::TIPS[$door->day % count(self::TIPS)]);
     }
 
     /** @return list<int> */
